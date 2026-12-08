@@ -12,9 +12,19 @@ class StreetAddressBase(UniversalBaseModel):
     address_2: typing.Optional[str] = pydantic.Field(alias="address2", default=None)
     city: str
     state: State
+    country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ISO 3166-1 alpha-2 country code, e.g. "CA". Any value other than "US" marks the address as international, in which case state must be FC and zip_code is a 3-15 character postal code.
+    """
+
+    administrative_area: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The province, territory, or region of an international address, e.g. "ON". Only set when country is a non-US country; required when country is "CA".
+    """
+
     zip_code: str = pydantic.Field()
     """
-    5-digit zip code
+    5-digit zip code, or a 3-15 character postal code for an international address
     """
 
     if IS_PYDANTIC_V2:

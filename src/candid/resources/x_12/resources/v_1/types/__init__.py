@@ -20,6 +20,7 @@ if typing.TYPE_CHECKING:
         TypeOfBillCompositeUpdate_CompositeCodes,
         TypeOfBillCompositeUpdate_RawCode,
     )
+    from .type_of_bill_composite_update_optional import TypeOfBillCompositeUpdateOptional
     from .type_of_bill_frequency_code import TypeOfBillFrequencyCode
     from .type_of_care_code import TypeOfCareCode
     from .type_of_facility_code import TypeOfFacilityCode
@@ -34,6 +35,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TypeOfBillComposite": ".type_of_bill_composite",
     "TypeOfBillCompositeBase": ".type_of_bill_composite_base",
     "TypeOfBillCompositeUpdate": ".type_of_bill_composite_update",
+    "TypeOfBillCompositeUpdateOptional": ".type_of_bill_composite_update_optional",
     "TypeOfBillCompositeUpdate_CompositeCodes": ".type_of_bill_composite_update",
     "TypeOfBillCompositeUpdate_RawCode": ".type_of_bill_composite_update",
     "TypeOfBillFrequencyCode": ".type_of_bill_frequency_code",
@@ -74,6 +76,7 @@ __all__ = [
     "TypeOfBillComposite",
     "TypeOfBillCompositeBase",
     "TypeOfBillCompositeUpdate",
+    "TypeOfBillCompositeUpdateOptional",
     "TypeOfBillCompositeUpdate_CompositeCodes",
     "TypeOfBillCompositeUpdate_RawCode",
     "TypeOfBillFrequencyCode",

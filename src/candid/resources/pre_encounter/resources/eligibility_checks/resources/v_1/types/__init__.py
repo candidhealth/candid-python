@@ -58,6 +58,11 @@ if typing.TYPE_CHECKING:
     from .insurance_discovery_response import InsuranceDiscoveryResponse
     from .insurance_discovery_status import InsuranceDiscoveryStatus
     from .insurance_discovery_subscriber import InsuranceDiscoverySubscriber
+    from .mbi_lookup_address import MbiLookupAddress
+    from .mbi_lookup_provider import MbiLookupProvider
+    from .mbi_lookup_request import MbiLookupRequest
+    from .mbi_lookup_response import MbiLookupResponse
+    from .mbi_lookup_subscriber import MbiLookupSubscriber
     from .medicare_advantage_recommendation import MedicareAdvantageRecommendation
     from .medicare_advantage_recommendation_payload import MedicareAdvantageRecommendationPayload
     from .organization_provider import OrganizationProvider
@@ -124,6 +129,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InsuranceDiscoveryResponse": ".insurance_discovery_response",
     "InsuranceDiscoveryStatus": ".insurance_discovery_status",
     "InsuranceDiscoverySubscriber": ".insurance_discovery_subscriber",
+    "MbiLookupAddress": ".mbi_lookup_address",
+    "MbiLookupProvider": ".mbi_lookup_provider",
+    "MbiLookupRequest": ".mbi_lookup_request",
+    "MbiLookupResponse": ".mbi_lookup_response",
+    "MbiLookupSubscriber": ".mbi_lookup_subscriber",
     "MedicareAdvantageRecommendation": ".medicare_advantage_recommendation",
     "MedicareAdvantageRecommendationPayload": ".medicare_advantage_recommendation_payload",
     "OrganizationProvider": ".organization_provider",
@@ -214,6 +224,11 @@ __all__ = [
     "InsuranceDiscoveryResponse",
     "InsuranceDiscoveryStatus",
     "InsuranceDiscoverySubscriber",
+    "MbiLookupAddress",
+    "MbiLookupProvider",
+    "MbiLookupRequest",
+    "MbiLookupResponse",
+    "MbiLookupSubscriber",
     "MedicareAdvantageRecommendation",
     "MedicareAdvantageRecommendationPayload",
     "OrganizationProvider",

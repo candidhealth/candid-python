@@ -26,6 +26,7 @@ class NotReadyReason(enum.StrEnum):
     NEW_INSURANCE = "NEW_INSURANCE"
     PRIOR_APPOINTMENT_NOT_READY = "PRIOR_APPOINTMENT_NOT_READY"
     NO_COVERAGE = "NO_COVERAGE"
+    COPAY_UPDATED = "COPAY_UPDATED"
     ERROR = "ERROR"
     MANUAL = "MANUAL"
     _UNKNOWN = "__NOTREADYREASON_UNKNOWN__"
@@ -55,6 +56,7 @@ class NotReadyReason(enum.StrEnum):
         new_insurance: typing.Callable[[], T_Result],
         prior_appointment_not_ready: typing.Callable[[], T_Result],
         no_coverage: typing.Callable[[], T_Result],
+        copay_updated: typing.Callable[[], T_Result],
         error: typing.Callable[[], T_Result],
         manual: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
@@ -87,6 +89,8 @@ class NotReadyReason(enum.StrEnum):
             return prior_appointment_not_ready()
         if self is NotReadyReason.NO_COVERAGE:
             return no_coverage()
+        if self is NotReadyReason.COPAY_UPDATED:
+            return copay_updated()
         if self is NotReadyReason.ERROR:
             return error()
         if self is NotReadyReason.MANUAL:

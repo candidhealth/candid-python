@@ -24,6 +24,8 @@ from .types.eligibility_request import EligibilityRequest
 from .types.eligibility_response import EligibilityResponse
 from .types.insurance_discovery_request import InsuranceDiscoveryRequest
 from .types.insurance_discovery_response import InsuranceDiscoveryResponse
+from .types.mbi_lookup_request import MbiLookupRequest
+from .types.mbi_lookup_response import MbiLookupResponse
 from .types.payer_search_response import PayerSearchResponse
 from .types.vote import Vote
 
@@ -415,6 +417,48 @@ class RawV1Client:
             return HttpResponse(response=_response, data=_data)
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def mbi_lookup(
+        self, *, request: MbiLookupRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[MbiLookupResponse]:
+        """
+        Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+        sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+        the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+
+        Parameters
+        ----------
+        request : MbiLookupRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[MbiLookupResponse]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "eligibility-checks/v1/mbi-lookup",
+            base_url=self._client_wrapper.get_environment().pre_encounter,
+            method="POST",
+            json=request,
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if 200 <= _response.status_code < 300:
+            _data = typing.cast(
+                MbiLookupResponse,
+                parse_obj_as(
+                    type_=MbiLookupResponse,  # type: ignore
+                    object_=_response_json,
+                ),
+            )
+            return HttpResponse(response=_response, data=_data)
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawV1Client:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -794,6 +838,48 @@ class AsyncRawV1Client:
                 CoordinationOfBenefitsResponse,
                 parse_obj_as(
                     type_=CoordinationOfBenefitsResponse,  # type: ignore
+                    object_=_response_json,
+                ),
+            )
+            return AsyncHttpResponse(response=_response, data=_data)
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def mbi_lookup(
+        self, *, request: MbiLookupRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[MbiLookupResponse]:
+        """
+        Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+        sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+        the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+
+        Parameters
+        ----------
+        request : MbiLookupRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[MbiLookupResponse]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "eligibility-checks/v1/mbi-lookup",
+            base_url=self._client_wrapper.get_environment().pre_encounter,
+            method="POST",
+            json=request,
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if 200 <= _response.status_code < 300:
+            _data = typing.cast(
+                MbiLookupResponse,
+                parse_obj_as(
+                    type_=MbiLookupResponse,  # type: ignore
                     object_=_response_json,
                 ),
             )

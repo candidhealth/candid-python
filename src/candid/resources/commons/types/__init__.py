@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .adjustment_id import AdjustmentId
     from .adjustment_reason_code import AdjustmentReasonCode
+    from .agent_job_id import AgentJobId
     from .allocation_id import AllocationId
     from .appointment_id import AppointmentId
     from .bad_request_error_message import BadRequestErrorMessage
@@ -35,6 +36,7 @@ if typing.TYPE_CHECKING:
     from .error_message import ErrorMessage
     from .facility_type_code import FacilityTypeCode
     from .http_service_unavailable_error_message import HttpServiceUnavailableErrorMessage
+    from .insight_id import InsightId
     from .insurance_type_code import InsuranceTypeCode
     from .intended_submission_medium import IntendedSubmissionMedium
     from .internal_error_message import InternalErrorMessage
@@ -101,6 +103,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AdjustmentId": ".adjustment_id",
     "AdjustmentReasonCode": ".adjustment_reason_code",
+    "AgentJobId": ".agent_job_id",
     "AllocationId": ".allocation_id",
     "AppointmentId": ".appointment_id",
     "BadRequestErrorMessage": ".bad_request_error_message",
@@ -128,6 +131,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ErrorMessage": ".error_message",
     "FacilityTypeCode": ".facility_type_code",
     "HttpServiceUnavailableErrorMessage": ".http_service_unavailable_error_message",
+    "InsightId": ".insight_id",
     "InsuranceTypeCode": ".insurance_type_code",
     "IntendedSubmissionMedium": ".intended_submission_medium",
     "InternalErrorMessage": ".internal_error_message",
@@ -216,6 +220,7 @@ def __dir__():
 __all__ = [
     "AdjustmentId",
     "AdjustmentReasonCode",
+    "AgentJobId",
     "AllocationId",
     "AppointmentId",
     "BadRequestErrorMessage",
@@ -243,6 +248,7 @@ __all__ = [
     "ErrorMessage",
     "FacilityTypeCode",
     "HttpServiceUnavailableErrorMessage",
+    "InsightId",
     "InsuranceTypeCode",
     "IntendedSubmissionMedium",
     "InternalErrorMessage",

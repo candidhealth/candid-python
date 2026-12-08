@@ -34,6 +34,7 @@ class RawV1Client:
         output_format: typing.Optional[SuperbillOutputFormat] = OMIT,
         include_merged_patient_data: typing.Optional[bool] = OMIT,
         include_unfinalized_claim_financials: typing.Optional[bool] = OMIT,
+        include_transaction_detail: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SuperbillResponse]:
         """
@@ -60,6 +61,9 @@ class RawV1Client:
         include_unfinalized_claim_financials : typing.Optional[bool]
             If true, adjustment, insurance paid, patient responsibility, and balance amounts are shown for claims that are not yet finalized, reflecting their current state. These amounts may change as remaining payers adjudicate. Defaults to false, which shows these amounts only for finalized claims.
 
+        include_transaction_detail : typing.Optional[bool]
+            If true, each claim is followed by an itemized list of the payments and adjustments posted to it, in order by post date. Voided, reverted, and payer-reversed transactions are omitted. Only applies to claims whose financial amounts are shown (see include_unfinalized_claim_financials). Defaults to false.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -79,6 +83,7 @@ class RawV1Client:
                 "output_format": output_format,
                 "include_merged_patient_data": include_merged_patient_data,
                 "include_unfinalized_claim_financials": include_unfinalized_claim_financials,
+                "include_transaction_detail": include_transaction_detail,
             },
             request_options=request_options,
             omit=OMIT,
@@ -125,6 +130,7 @@ class AsyncRawV1Client:
         output_format: typing.Optional[SuperbillOutputFormat] = OMIT,
         include_merged_patient_data: typing.Optional[bool] = OMIT,
         include_unfinalized_claim_financials: typing.Optional[bool] = OMIT,
+        include_transaction_detail: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SuperbillResponse]:
         """
@@ -151,6 +157,9 @@ class AsyncRawV1Client:
         include_unfinalized_claim_financials : typing.Optional[bool]
             If true, adjustment, insurance paid, patient responsibility, and balance amounts are shown for claims that are not yet finalized, reflecting their current state. These amounts may change as remaining payers adjudicate. Defaults to false, which shows these amounts only for finalized claims.
 
+        include_transaction_detail : typing.Optional[bool]
+            If true, each claim is followed by an itemized list of the payments and adjustments posted to it, in order by post date. Voided, reverted, and payer-reversed transactions are omitted. Only applies to claims whose financial amounts are shown (see include_unfinalized_claim_financials). Defaults to false.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -170,6 +179,7 @@ class AsyncRawV1Client:
                 "output_format": output_format,
                 "include_merged_patient_data": include_merged_patient_data,
                 "include_unfinalized_claim_financials": include_unfinalized_claim_financials,
+                "include_transaction_detail": include_transaction_detail,
             },
             request_options=request_options,
             omit=OMIT,

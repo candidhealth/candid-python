@@ -15,6 +15,7 @@ if typing.TYPE_CHECKING:
     from .resources.billing_notes.client import AsyncBillingNotesClient, BillingNotesClient
     from .resources.charge_capture.client import AsyncChargeCaptureClient, ChargeCaptureClient
     from .resources.charge_capture_bundles.client import AsyncChargeCaptureBundlesClient, ChargeCaptureBundlesClient
+    from .resources.charge_entry.client import AsyncChargeEntryClient, ChargeEntryClient
     from .resources.contracts.client import AsyncContractsClient, ContractsClient
     from .resources.credentialing.client import AsyncCredentialingClient, CredentialingClient
     from .resources.custom_schemas.client import AsyncCustomSchemasClient, CustomSchemasClient
@@ -214,6 +215,7 @@ class CandidApiClient:
         self._billing_notes: typing.Optional[BillingNotesClient] = None
         self._charge_capture_bundles: typing.Optional[ChargeCaptureBundlesClient] = None
         self._charge_capture: typing.Optional[ChargeCaptureClient] = None
+        self._charge_entry: typing.Optional[ChargeEntryClient] = None
         self._contracts: typing.Optional[ContractsClient] = None
         self._credentialing: typing.Optional[CredentialingClient] = None
         self._custom_schemas: typing.Optional[CustomSchemasClient] = None
@@ -287,6 +289,14 @@ class CandidApiClient:
 
             self._charge_capture = ChargeCaptureClient(client_wrapper=self._client_wrapper)
         return self._charge_capture
+
+    @property
+    def charge_entry(self):
+        if self._charge_entry is None:
+            from .resources.charge_entry.client import ChargeEntryClient  # noqa: E402
+
+            self._charge_entry = ChargeEntryClient(client_wrapper=self._client_wrapper)
+        return self._charge_entry
 
     @property
     def contracts(self):
@@ -762,6 +772,7 @@ class AsyncCandidApiClient:
         self._billing_notes: typing.Optional[AsyncBillingNotesClient] = None
         self._charge_capture_bundles: typing.Optional[AsyncChargeCaptureBundlesClient] = None
         self._charge_capture: typing.Optional[AsyncChargeCaptureClient] = None
+        self._charge_entry: typing.Optional[AsyncChargeEntryClient] = None
         self._contracts: typing.Optional[AsyncContractsClient] = None
         self._credentialing: typing.Optional[AsyncCredentialingClient] = None
         self._custom_schemas: typing.Optional[AsyncCustomSchemasClient] = None
@@ -835,6 +846,14 @@ class AsyncCandidApiClient:
 
             self._charge_capture = AsyncChargeCaptureClient(client_wrapper=self._client_wrapper)
         return self._charge_capture
+
+    @property
+    def charge_entry(self):
+        if self._charge_entry is None:
+            from .resources.charge_entry.client import AsyncChargeEntryClient  # noqa: E402
+
+            self._charge_entry = AsyncChargeEntryClient(client_wrapper=self._client_wrapper)
+        return self._charge_entry
 
     @property
     def contracts(self):

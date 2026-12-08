@@ -16,6 +16,8 @@ from .types.eligibility_request import EligibilityRequest
 from .types.eligibility_response import EligibilityResponse
 from .types.insurance_discovery_request import InsuranceDiscoveryRequest
 from .types.insurance_discovery_response import InsuranceDiscoveryResponse
+from .types.mbi_lookup_request import MbiLookupRequest
+from .types.mbi_lookup_response import MbiLookupResponse
 from .types.payer_search_response import PayerSearchResponse
 from .types.vote import Vote
 
@@ -407,6 +409,54 @@ class V1Client:
         )
         """
         _response = self._raw_client.coordination_of_benefits(request=request, request_options=request_options)
+        return _response.data
+
+    def mbi_lookup(
+        self, *, request: MbiLookupRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> MbiLookupResponse:
+        """
+        Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+        sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+        the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+
+        Parameters
+        ----------
+        request : MbiLookupRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MbiLookupResponse
+
+        Examples
+        --------
+        from candid import CandidApiClient
+        from candid.resources.pre_encounter.resources.eligibility_checks.resources.v_1 import (
+            MbiLookupProvider,
+            MbiLookupRequest,
+            MbiLookupSubscriber,
+        )
+
+        client = CandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.pre_encounter.eligibility_checks.v_1.mbi_lookup(
+            request=MbiLookupRequest(
+                provider=MbiLookupProvider(
+                    npi="npi",
+                ),
+                subscriber=MbiLookupSubscriber(
+                    first_name="first_name",
+                    last_name="last_name",
+                    date_of_birth="date_of_birth",
+                ),
+            ),
+        )
+        """
+        _response = self._raw_client.mbi_lookup(request=request, request_options=request_options)
         return _response.data
 
 
@@ -858,4 +908,60 @@ class AsyncV1Client:
         asyncio.run(main())
         """
         _response = await self._raw_client.coordination_of_benefits(request=request, request_options=request_options)
+        return _response.data
+
+    async def mbi_lookup(
+        self, *, request: MbiLookupRequest, request_options: typing.Optional[RequestOptions] = None
+    ) -> MbiLookupResponse:
+        """
+        Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+        sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+        the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+
+        Parameters
+        ----------
+        request : MbiLookupRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MbiLookupResponse
+
+        Examples
+        --------
+        import asyncio
+
+        from candid import AsyncCandidApiClient
+        from candid.resources.pre_encounter.resources.eligibility_checks.resources.v_1 import (
+            MbiLookupProvider,
+            MbiLookupRequest,
+            MbiLookupSubscriber,
+        )
+
+        client = AsyncCandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.pre_encounter.eligibility_checks.v_1.mbi_lookup(
+                request=MbiLookupRequest(
+                    provider=MbiLookupProvider(
+                        npi="npi",
+                    ),
+                    subscriber=MbiLookupSubscriber(
+                        first_name="first_name",
+                        last_name="last_name",
+                        date_of_birth="date_of_birth",
+                    ),
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.mbi_lookup(request=request, request_options=request_options)
         return _response.data

@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .universal_encounter_create import UniversalEncounterCreate
     from .universal_encounter_create_base import UniversalEncounterCreateBase
+    from .universal_encounter_create_deep_optional_base import UniversalEncounterCreateDeepOptionalBase
     from .universal_encounter_create_from_pre_encounter import UniversalEncounterCreateFromPreEncounter
     from .universal_encounter_create_from_pre_encounter_base import UniversalEncounterCreateFromPreEncounterBase
     from .universal_encounter_update import UniversalEncounterUpdate
@@ -15,6 +16,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "UniversalEncounterCreate": ".universal_encounter_create",
     "UniversalEncounterCreateBase": ".universal_encounter_create_base",
+    "UniversalEncounterCreateDeepOptionalBase": ".universal_encounter_create_deep_optional_base",
     "UniversalEncounterCreateFromPreEncounter": ".universal_encounter_create_from_pre_encounter",
     "UniversalEncounterCreateFromPreEncounterBase": ".universal_encounter_create_from_pre_encounter_base",
     "UniversalEncounterUpdate": ".universal_encounter_update",
@@ -46,6 +48,7 @@ def __dir__():
 __all__ = [
     "UniversalEncounterCreate",
     "UniversalEncounterCreateBase",
+    "UniversalEncounterCreateDeepOptionalBase",
     "UniversalEncounterCreateFromPreEncounter",
     "UniversalEncounterCreateFromPreEncounterBase",
     "UniversalEncounterUpdate",

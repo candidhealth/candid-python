@@ -5,7 +5,9 @@ import typing
 
 import pydantic
 from ......core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .....commons.types.agent_job_id import AgentJobId
 from .....commons.types.encounter_id import EncounterId
+from .....commons.types.insight_id import InsightId
 from .....commons.types.organization_id import OrganizationId
 from .....commons.types.task_id import TaskId
 from .....commons.types.user_id import UserId
@@ -47,6 +49,8 @@ class Task(UniversalBaseModel):
     category: typing.Optional[TaskCategory] = None
     configurable_rule_id: typing.Optional[ConfigurableRuleId] = None
     persisted_rule_id: typing.Optional[RuleId] = None
+    agent_job_id: typing.Optional[AgentJobId] = None
+    insight_id: typing.Optional[InsightId] = None
     organization_id: typing.Optional[OrganizationId] = None
     created_by: typing.Optional[UserId] = pydantic.Field(default=None)
     """

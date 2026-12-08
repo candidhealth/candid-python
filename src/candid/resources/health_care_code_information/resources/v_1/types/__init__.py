@@ -9,19 +9,24 @@ if typing.TYPE_CHECKING:
     from .admitting_diagnosis import AdmittingDiagnosis
     from .admitting_diagnosis_code_qualifier import AdmittingDiagnosisCodeQualifier
     from .admitting_diagnosis_new import AdmittingDiagnosisNew
+    from .admitting_diagnosis_new_optional import AdmittingDiagnosisNewOptional
     from .condition_code import ConditionCode
     from .condition_information import ConditionInformation
     from .condition_information_code_qualifier import ConditionInformationCodeQualifier
     from .condition_information_new import ConditionInformationNew
+    from .condition_information_new_optional import ConditionInformationNewOptional
     from .d_8_date import D8Date
     from .diagnosis_related_group import DiagnosisRelatedGroup
     from .diagnosis_related_group_code_qualifier import DiagnosisRelatedGroupCodeQualifier
     from .diagnosis_related_group_new import DiagnosisRelatedGroupNew
+    from .diagnosis_related_group_new_optional import DiagnosisRelatedGroupNewOptional
     from .external_cause_of_injury import ExternalCauseOfInjury
     from .external_cause_of_injury_code_qualifier import ExternalCauseOfInjuryCodeQualifier
     from .external_cause_of_injury_new import ExternalCauseOfInjuryNew
+    from .external_cause_of_injury_new_optional import ExternalCauseOfInjuryNewOptional
     from .health_care_code_information import HealthCareCodeInformation
     from .health_care_code_information_create import HealthCareCodeInformationCreate
+    from .health_care_code_information_create_optional import HealthCareCodeInformationCreateOptional
     from .health_care_code_information_get_all_response import HealthCareCodeInformationGetAllResponse
     from .health_care_code_information_new import HealthCareCodeInformationNew
     from .health_care_code_information_update import HealthCareCodeInformationUpdate
@@ -31,27 +36,35 @@ if typing.TYPE_CHECKING:
     from .occurrence_information import OccurrenceInformation
     from .occurrence_information_code_qualifier import OccurrenceInformationCodeQualifier
     from .occurrence_information_new import OccurrenceInformationNew
+    from .occurrence_information_new_optional import OccurrenceInformationNewOptional
     from .occurrence_span_code import OccurrenceSpanCode
     from .occurrence_span_code_qualifier import OccurrenceSpanCodeQualifier
     from .occurrence_span_information import OccurrenceSpanInformation
     from .occurrence_span_information_new import OccurrenceSpanInformationNew
+    from .occurrence_span_information_new_optional import OccurrenceSpanInformationNewOptional
     from .other_diagnosis_information import OtherDiagnosisInformation
     from .other_diagnosis_information_code_qualifier import OtherDiagnosisInformationCodeQualifier
     from .other_diagnosis_information_new import OtherDiagnosisInformationNew
+    from .other_diagnosis_information_new_optional import OtherDiagnosisInformationNewOptional
     from .other_procedure_information import OtherProcedureInformation
     from .other_procedure_information_code_qualifier import OtherProcedureInformationCodeQualifier
     from .other_procedure_information_new import OtherProcedureInformationNew
+    from .other_procedure_information_new_optional import OtherProcedureInformationNewOptional
     from .patient_reason_for_visit import PatientReasonForVisit
     from .patient_reason_for_visit_code_qualifier import PatientReasonForVisitCodeQualifier
     from .patient_reason_for_visit_new import PatientReasonForVisitNew
+    from .patient_reason_for_visit_new_optional import PatientReasonForVisitNewOptional
     from .present_on_admission_indicator_code import PresentOnAdmissionIndicatorCode
     from .principal_diagnosis import PrincipalDiagnosis
     from .principal_diagnosis_code_qualifier import PrincipalDiagnosisCodeQualifier
     from .principal_diagnosis_new import PrincipalDiagnosisNew
+    from .principal_diagnosis_new_optional import PrincipalDiagnosisNewOptional
     from .principal_procedure_information import PrincipalProcedureInformation
     from .principal_procedure_information_code_qualifier import PrincipalProcedureInformationCodeQualifier
     from .principal_procedure_information_new import PrincipalProcedureInformationNew
+    from .principal_procedure_information_new_optional import PrincipalProcedureInformationNewOptional
     from .rd_8_date import Rd8Date
+    from .rd_8_date_optional import Rd8DateOptional
     from .set_or_clear_admitting_diagnosis import SetOrClearAdmittingDiagnosis
     from .set_or_clear_diagnosis_related_group import SetOrClearDiagnosisRelatedGroup
     from .set_or_clear_principal_diagnosis import SetOrClearPrincipalDiagnosis
@@ -59,28 +72,35 @@ if typing.TYPE_CHECKING:
     from .treatment_code import TreatmentCode
     from .treatment_code_information import TreatmentCodeInformation
     from .treatment_code_information_new import TreatmentCodeInformationNew
+    from .treatment_code_information_new_optional import TreatmentCodeInformationNewOptional
     from .treatment_code_qualifier import TreatmentCodeQualifier
     from .value_code import ValueCode
     from .value_code_qualifier import ValueCodeQualifier
     from .value_information import ValueInformation
     from .value_information_new import ValueInformationNew
+    from .value_information_new_optional import ValueInformationNewOptional
 _dynamic_imports: typing.Dict[str, str] = {
     "AdmittingDiagnosis": ".admitting_diagnosis",
     "AdmittingDiagnosisCodeQualifier": ".admitting_diagnosis_code_qualifier",
     "AdmittingDiagnosisNew": ".admitting_diagnosis_new",
+    "AdmittingDiagnosisNewOptional": ".admitting_diagnosis_new_optional",
     "ConditionCode": ".condition_code",
     "ConditionInformation": ".condition_information",
     "ConditionInformationCodeQualifier": ".condition_information_code_qualifier",
     "ConditionInformationNew": ".condition_information_new",
+    "ConditionInformationNewOptional": ".condition_information_new_optional",
     "D8Date": ".d_8_date",
     "DiagnosisRelatedGroup": ".diagnosis_related_group",
     "DiagnosisRelatedGroupCodeQualifier": ".diagnosis_related_group_code_qualifier",
     "DiagnosisRelatedGroupNew": ".diagnosis_related_group_new",
+    "DiagnosisRelatedGroupNewOptional": ".diagnosis_related_group_new_optional",
     "ExternalCauseOfInjury": ".external_cause_of_injury",
     "ExternalCauseOfInjuryCodeQualifier": ".external_cause_of_injury_code_qualifier",
     "ExternalCauseOfInjuryNew": ".external_cause_of_injury_new",
+    "ExternalCauseOfInjuryNewOptional": ".external_cause_of_injury_new_optional",
     "HealthCareCodeInformation": ".health_care_code_information",
     "HealthCareCodeInformationCreate": ".health_care_code_information_create",
+    "HealthCareCodeInformationCreateOptional": ".health_care_code_information_create_optional",
     "HealthCareCodeInformationGetAllResponse": ".health_care_code_information_get_all_response",
     "HealthCareCodeInformationNew": ".health_care_code_information_new",
     "HealthCareCodeInformationUpdate": ".health_care_code_information_update",
@@ -90,27 +110,35 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OccurrenceInformation": ".occurrence_information",
     "OccurrenceInformationCodeQualifier": ".occurrence_information_code_qualifier",
     "OccurrenceInformationNew": ".occurrence_information_new",
+    "OccurrenceInformationNewOptional": ".occurrence_information_new_optional",
     "OccurrenceSpanCode": ".occurrence_span_code",
     "OccurrenceSpanCodeQualifier": ".occurrence_span_code_qualifier",
     "OccurrenceSpanInformation": ".occurrence_span_information",
     "OccurrenceSpanInformationNew": ".occurrence_span_information_new",
+    "OccurrenceSpanInformationNewOptional": ".occurrence_span_information_new_optional",
     "OtherDiagnosisInformation": ".other_diagnosis_information",
     "OtherDiagnosisInformationCodeQualifier": ".other_diagnosis_information_code_qualifier",
     "OtherDiagnosisInformationNew": ".other_diagnosis_information_new",
+    "OtherDiagnosisInformationNewOptional": ".other_diagnosis_information_new_optional",
     "OtherProcedureInformation": ".other_procedure_information",
     "OtherProcedureInformationCodeQualifier": ".other_procedure_information_code_qualifier",
     "OtherProcedureInformationNew": ".other_procedure_information_new",
+    "OtherProcedureInformationNewOptional": ".other_procedure_information_new_optional",
     "PatientReasonForVisit": ".patient_reason_for_visit",
     "PatientReasonForVisitCodeQualifier": ".patient_reason_for_visit_code_qualifier",
     "PatientReasonForVisitNew": ".patient_reason_for_visit_new",
+    "PatientReasonForVisitNewOptional": ".patient_reason_for_visit_new_optional",
     "PresentOnAdmissionIndicatorCode": ".present_on_admission_indicator_code",
     "PrincipalDiagnosis": ".principal_diagnosis",
     "PrincipalDiagnosisCodeQualifier": ".principal_diagnosis_code_qualifier",
     "PrincipalDiagnosisNew": ".principal_diagnosis_new",
+    "PrincipalDiagnosisNewOptional": ".principal_diagnosis_new_optional",
     "PrincipalProcedureInformation": ".principal_procedure_information",
     "PrincipalProcedureInformationCodeQualifier": ".principal_procedure_information_code_qualifier",
     "PrincipalProcedureInformationNew": ".principal_procedure_information_new",
+    "PrincipalProcedureInformationNewOptional": ".principal_procedure_information_new_optional",
     "Rd8Date": ".rd_8_date",
+    "Rd8DateOptional": ".rd_8_date_optional",
     "SetOrClearAdmittingDiagnosis": ".set_or_clear_admitting_diagnosis",
     "SetOrClearDiagnosisRelatedGroup": ".set_or_clear_diagnosis_related_group",
     "SetOrClearPrincipalDiagnosis": ".set_or_clear_principal_diagnosis",
@@ -118,11 +146,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TreatmentCode": ".treatment_code",
     "TreatmentCodeInformation": ".treatment_code_information",
     "TreatmentCodeInformationNew": ".treatment_code_information_new",
+    "TreatmentCodeInformationNewOptional": ".treatment_code_information_new_optional",
     "TreatmentCodeQualifier": ".treatment_code_qualifier",
     "ValueCode": ".value_code",
     "ValueCodeQualifier": ".value_code_qualifier",
     "ValueInformation": ".value_information",
     "ValueInformationNew": ".value_information_new",
+    "ValueInformationNewOptional": ".value_information_new_optional",
 }
 
 
@@ -151,19 +181,24 @@ __all__ = [
     "AdmittingDiagnosis",
     "AdmittingDiagnosisCodeQualifier",
     "AdmittingDiagnosisNew",
+    "AdmittingDiagnosisNewOptional",
     "ConditionCode",
     "ConditionInformation",
     "ConditionInformationCodeQualifier",
     "ConditionInformationNew",
+    "ConditionInformationNewOptional",
     "D8Date",
     "DiagnosisRelatedGroup",
     "DiagnosisRelatedGroupCodeQualifier",
     "DiagnosisRelatedGroupNew",
+    "DiagnosisRelatedGroupNewOptional",
     "ExternalCauseOfInjury",
     "ExternalCauseOfInjuryCodeQualifier",
     "ExternalCauseOfInjuryNew",
+    "ExternalCauseOfInjuryNewOptional",
     "HealthCareCodeInformation",
     "HealthCareCodeInformationCreate",
+    "HealthCareCodeInformationCreateOptional",
     "HealthCareCodeInformationGetAllResponse",
     "HealthCareCodeInformationNew",
     "HealthCareCodeInformationUpdate",
@@ -173,27 +208,35 @@ __all__ = [
     "OccurrenceInformation",
     "OccurrenceInformationCodeQualifier",
     "OccurrenceInformationNew",
+    "OccurrenceInformationNewOptional",
     "OccurrenceSpanCode",
     "OccurrenceSpanCodeQualifier",
     "OccurrenceSpanInformation",
     "OccurrenceSpanInformationNew",
+    "OccurrenceSpanInformationNewOptional",
     "OtherDiagnosisInformation",
     "OtherDiagnosisInformationCodeQualifier",
     "OtherDiagnosisInformationNew",
+    "OtherDiagnosisInformationNewOptional",
     "OtherProcedureInformation",
     "OtherProcedureInformationCodeQualifier",
     "OtherProcedureInformationNew",
+    "OtherProcedureInformationNewOptional",
     "PatientReasonForVisit",
     "PatientReasonForVisitCodeQualifier",
     "PatientReasonForVisitNew",
+    "PatientReasonForVisitNewOptional",
     "PresentOnAdmissionIndicatorCode",
     "PrincipalDiagnosis",
     "PrincipalDiagnosisCodeQualifier",
     "PrincipalDiagnosisNew",
+    "PrincipalDiagnosisNewOptional",
     "PrincipalProcedureInformation",
     "PrincipalProcedureInformationCodeQualifier",
     "PrincipalProcedureInformationNew",
+    "PrincipalProcedureInformationNewOptional",
     "Rd8Date",
+    "Rd8DateOptional",
     "SetOrClearAdmittingDiagnosis",
     "SetOrClearDiagnosisRelatedGroup",
     "SetOrClearPrincipalDiagnosis",
@@ -201,9 +244,11 @@ __all__ = [
     "TreatmentCode",
     "TreatmentCodeInformation",
     "TreatmentCodeInformationNew",
+    "TreatmentCodeInformationNewOptional",
     "TreatmentCodeQualifier",
     "ValueCode",
     "ValueCodeQualifier",
     "ValueInformation",
     "ValueInformationNew",
+    "ValueInformationNewOptional",
 ]

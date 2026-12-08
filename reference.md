@@ -1905,6 +1905,1172 @@ that match any of the provided schema instances.
 </dl>
 </details>
 
+## ChargeEntry V1
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">create</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from candid import CandidApiClient
+from candid.resources.charge_entry.resources.v_1 import (
+    ChargeEntryData,
+    ChargeEntryStatus,
+)
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.create(
+    data=ChargeEntryData(),
+    charge_external_id="charge_external_id",
+    patient_external_id="patient_external_id",
+    status=ChargeEntryStatus.PLANNED,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**data:** `ChargeEntryData` — Charge Entry data contains all the fields needed to create a professional or institutional encounter, but listed as optional. Candid will use this data when attempting to bundle multiple Charge Entries into a single encounter.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_external_id:** `str` 
+
+A client-specified unique ID to associate with this Charge Entry.
+This field should not contain PHI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_external_id:** `str` — The patient ID from the external EMR platform for the patient.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `ChargeEntryStatus` — The status of the Charge Entry.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**submission_expectation:** `typing.Optional[EncounterSubmissionExpectation]` — Determines whether the resulting claim is professional or institutional. Defaults to professional if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**originating_system:** `typing.Optional[str]` — An optional string field denoting the originating system of the charge.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_category:** `typing.Optional[str]` — An optional string field denoting the user defined category of the claim creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ehr_source_url:** `typing.Optional[str]` — External URL reference that links to Charge Entry details within the external system (e.g. the EHR visit page). Send full URL format for the external link (e.g. https://emr_url.com/123).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachment_external_document_ids:** `typing.Optional[typing.Sequence[str]]` — Provide external attachment IDs which have been uploaded to Candid. They will be associated with the encounter at encounter creation time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Optional[typing.Sequence[SchemaInstance]]` 
+
+Key-value pairs that adhere to metadata schemas, describing the Charge Entry itself.
+Multiple metadata instances can be associated with a Charge Entry.
+These are not applied to the resulting encounter; use data.schema_instances for encounter metadata.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**hl_7_message_type:** `typing.Optional[Hl7MessageType]` — The HL7 message type that produced this write. Used to differentiate post-submission update behavior. Sent by HL7 producers; null for manual / script writes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">create_from_pre_encounter_patient</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a Charge Entry from a pre-encounter patient and appointment. This endpoint is intended to be used by consumers who are managing
+patients and appointments in the pre-encounter service. Consumers who are not taking advantage
+of the pre-encounter service should use the standard create endpoint.
+
+At encounter creation time, information from the provided patient and appointment objects will be populated
+where applicable. In particular, the following fields are populated from the patient and appointment objects:
+  - Patient
+  - Referring Provider
+  - Subscriber Primary
+  - Subscriber Secondary
+  - Referral Number
+  - Responsible Party
+  - Guarantor
+
+Note that these fields should not be populated in the ChargeEntryData property of this endpoint, as they will be overwritten at encounter creation time.
+
+Utilizing this endpoint opts you into automatic updating of the encounter when the patient or appointment is updated, assuming the
+encounter has not already been submitted or adjudicated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+from candid.resources.charge_entry.resources.v_1 import (
+    ChargeEntryData,
+    ChargeEntryStatus,
+)
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.create_from_pre_encounter_patient(
+    data=ChargeEntryData(),
+    charge_external_id="charge_external_id",
+    pre_encounter_patient_id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+    pre_encounter_appointment_ids=[
+        uuid.UUID(
+            "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+        ),
+        uuid.UUID(
+            "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+        ),
+    ],
+    status=ChargeEntryStatus.PLANNED,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**data:** `ChargeEntryData` — Charge Entry data contains all the fields needed to create a professional or institutional encounter, but listed as optional. Candid will use this data when attempting to bundle multiple Charge Entries into a single encounter.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_external_id:** `str` 
+
+A client-specified unique ID to associate with this Charge Entry.
+This field should not contain PHI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pre_encounter_patient_id:** `PreEncounterPatientId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pre_encounter_appointment_ids:** `typing.Sequence[PreEncounterAppointmentId]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `ChargeEntryStatus` — The status of the Charge Entry.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**submission_expectation:** `typing.Optional[EncounterSubmissionExpectation]` — Determines whether the resulting claim is professional or institutional. Defaults to professional if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**originating_system:** `typing.Optional[str]` — An optional string field denoting the originating system of the charge.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_category:** `typing.Optional[str]` — An optional string field denoting the user defined category of the claim creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ehr_source_url:** `typing.Optional[str]` — External URL reference that links to Charge Entry details within the external system (e.g. the EHR visit page). Send full URL format for the external link (e.g. https://emr_url.com/123).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachment_external_document_ids:** `typing.Optional[typing.Sequence[str]]` — Provide external attachment IDs which have been uploaded to Candid. They will be associated with the encounter at encounter creation time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Optional[typing.Sequence[SchemaInstance]]` 
+
+Key-value pairs that adhere to metadata schemas, describing the Charge Entry itself.
+Multiple metadata instances can be associated with a Charge Entry.
+These are not applied to the resulting encounter; use data.schema_instances for encounter metadata.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**hl_7_message_type:** `typing.Optional[Hl7MessageType]` — The HL7 message type that produced this write. Used to differentiate post-submission update behavior. Sent by HL7 producers; null for manual / script writes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">update</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a Charge Entry. The status of a Charge Entry cannot be changed through this endpoint; use set_status instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.update(
+    charge_entry_id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**data:** `typing.Optional[ChargeEntryData]` — Charge Entry data contains all the fields needed to create a professional or institutional encounter, but listed as optional. Candid will use this data when attempting to bundle multiple Charge Entries into a single encounter.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_external_id:** `typing.Optional[str]` 
+
+A client-specified unique ID to associate with this Charge Entry.
+This field should not contain PHI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_external_id:** `typing.Optional[str]` — The patient ID from the external EMR platform for the patient.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**submission_expectation:** `typing.Optional[EncounterSubmissionExpectation]` — Determines whether the resulting claim is professional or institutional.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**originating_system:** `typing.Optional[str]` — An optional string field denoting the originating system of the charge.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_category:** `typing.Optional[str]` — An optional string field denoting the user defined category of the claim creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ehr_source_url:** `typing.Optional[str]` — External URL reference that links to Charge Entry details within the external system (e.g. the EHR visit page). Send full URL format for the external link (e.g. https://emr_url.com/123).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attachment_external_document_ids:** `typing.Optional[typing.Sequence[str]]` — Provide external attachment IDs which have been uploaded to Candid. They will be associated with the encounter at encounter creation time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Optional[typing.Sequence[SchemaInstance]]` 
+
+Key-value pairs that adhere to metadata schemas, describing the Charge Entry itself.
+Multiple metadata instances can be associated with a Charge Entry.
+These are not applied to the resulting encounter; use data.schema_instances for encounter metadata.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**hl_7_message_type:** `typing.Optional[Hl7MessageType]` — The HL7 message type that produced this write. Used to differentiate post-submission update behavior. Sent by HL7 producers; null for manual / script writes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">set_status</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set the status of a Charge Entry. Only Charge Entries in the billable status are eligible to become claims.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+from candid.resources.charge_entry.resources.v_1 import ChargeEntryStatus
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.set_status(
+    charge_entry_id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+    status=ChargeEntryStatus.PLANNED,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `ChargeEntryStatus` — The status to set on the Charge Entry.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">get</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.get(
+    charge_entry_id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**charge_entry_id:** `ChargeEntryId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">get_all</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from candid import CandidApiClient
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.get_all()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Maximum number of entities per page, defaults to 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_token:** `typing.Optional[PageToken]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[ChargeEntrySortField]` — Defaults to created_at.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_direction:** `typing.Optional[SortDirection]` — Sort direction. Defaults to descending order if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_external_id:** `typing.Optional[str]` — The patient ID from the external EMR platform for the patient.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_external_id:** `typing.Optional[str]` 
+
+A client-specified unique ID to associate with this Charge Entry.
+This field should not contain PHI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[ChargeEntryStatus]` — The status of the Charge Entries.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**date_of_service_min:** `typing.Optional[dt.date]` 
+
+Date formatted as YYYY-MM-DD; eg: 2019-08-24.
+This date must be the local date in the timezone where the service occurred.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**date_of_service_max:** `typing.Optional[dt.date]` 
+
+Date formatted as YYYY-MM-DD; eg: 2019-08-24.
+This date must be the local date in the timezone where the service occurred.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_charges_linked_to_claims:** `typing.Optional[bool]` — Whether to exclude Charge Entries which are part of a claim creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_ids:** `typing.Optional[typing.Union[EncounterId, typing.Sequence[EncounterId]]]` — A list of claim IDs to filter by. This will return all Charge Entries that have a resulting claim with one of the IDs in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_ids:** `typing.Optional[
+    typing.Union[
+        ChargeCaptureClaimCreationId,
+        typing.Sequence[ChargeCaptureClaimCreationId],
+    ]
+]` — A list of Claim Creation IDs to filter by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_provider_npis:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of billing provider NPIs to filter by. This will return all Charge Entries with one of the NPIs in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**service_facility_name:** `typing.Optional[str]` — A string to filter by. This will return all Charge Entries with this service facility name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**primary_payer_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of primary payer IDs to filter by. This will return all Charge Entries with one of the primary payer IDs in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**primary_payer_names:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of primary payer names to filter by. This will return all Charge Entries with one of the names.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rendering_provider_npis:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of rendering provider NPIs to filter by. This will return all Charge Entries with one of the NPIs in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rendering_provider_names:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of rendering provider names to filter by. This will return all Charge Entries with one of the names in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**supervising_provider_npis:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of supervising provider NPIs to filter by. This will return all Charge Entries with one of the NPIs in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**supervising_provider_names:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of supervising provider names to filter by. This will return all Charge Entries with one of the names in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_status:** `typing.Optional[ClaimStatus]` — The status of the claim to filter by created from charge capture bundle.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_category:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of claim creation categories to filter by. This will return all Charge Entries which are in a claim creation with one of the categories in this list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of tags to filter by. This will return all Charge Entries with one of the tags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_names:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of patient names to filter by. This will return all Charge Entries with one of the names.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_external_id_ranked_sort:** `typing.Optional[str]` — The patient ID from the external EMR platform for the patient to show first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status_ranked_sort:** `typing.Optional[ChargeEntryStatus]` — The Charge Entry status to show first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**charge_external_id_ranked_sort:** `typing.Optional[str]` 
+
+A client-specified unique ID to show first.
+This field should not contain PHI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**date_of_service_min_ranked_sort:** `typing.Optional[dt.date]` 
+
+Date formatted as YYYY-MM-DD; eg: 2019-08-24.
+This date must be the local date in the timezone where the service occurred.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**date_of_service_max_ranked_sort:** `typing.Optional[dt.date]` 
+
+Date formatted as YYYY-MM-DD; eg: 2019-08-24.
+This date must be the local date in the timezone where the service occurred.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_ids_ranked_sort:** `typing.Optional[typing.Union[EncounterId, typing.Sequence[EncounterId]]]` — A list of claim IDs to show first. This will show all Charge Entries that have a resulting claim with one of the IDs in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_ids_ranked_sort:** `typing.Optional[
+    typing.Union[
+        ChargeCaptureClaimCreationId,
+        typing.Sequence[ChargeCaptureClaimCreationId],
+    ]
+]` — A list of Claim Creation IDs to show first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_provider_npis_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of billing provider NPIs to show first. This will show all Charge Entries with one of the NPIs in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**service_facility_name_ranked_sort:** `typing.Optional[str]` — A string to show first. This will show all Charge Entries with this service facility name first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**primary_payer_ids_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of primary payer IDs to show first. This will show all Charge Entries with one of the primary payer IDs in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**primary_payer_names_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of primary payer names to show first. This will show all Charge Entries with one of the names first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rendering_provider_npis_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of rendering provider NPIs to show first. This will show all Charge Entries with one of the NPIs in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rendering_provider_names_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of rendering provider names to show first. This will show all Charge Entries with one of the names in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**supervising_provider_npis_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of supervising provider NPIs to show first. This will show all Charge Entries with one of the NPIs in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**supervising_provider_names_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of supervising provider names to show first. This will show all Charge Entries with one of the names in this list first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claim_creation_category_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of claim creation categories to show first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of tags to show first. This will show all Charge Entries with one of the tags first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patient_names_ranked_sort:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A list of patient names to show first. This will show all Charge Entries with one of the names first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.charge_entry.v_1.<a href="src/candid/resources/charge_entry/resources/v_1/client.py">find_by_metadata</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+from candid.resources.custom_schemas.resources.v_1 import SchemaInstance
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.charge_entry.v_1.find_by_metadata(
+    metadata=[
+        SchemaInstance(
+            schema_id=uuid.UUID(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+            content={"content": {"key": "value"}},
+        ),
+        SchemaInstance(
+            schema_id=uuid.UUID(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+            content={"content": {"key": "value"}},
+        ),
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metadata:** `typing.Sequence[SchemaInstance]` 
+
+Filter by metadata schema instances. This will return all Charge Entries whose top-level
+metadata matches any of the provided schema instances. Encounter metadata in data.schema_instances
+is not searched.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Maximum number of entities per page, defaults to 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_token:** `typing.Optional[PageToken]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Contracts V2
 <details><summary><code>client.contracts.v_2.<a href="src/candid/resources/contracts/resources/v_2/client.py">get</a>(...)</code></summary>
 <dl>
@@ -18994,6 +20160,14 @@ client.superbills.v_1.create_superbill(
 <dl>
 <dd>
 
+**include_transaction_detail:** `typing.Optional[bool]` — If true, each claim is followed by an itemized list of the payments and adjustments posted to it, in order by post date. Voided, reverted, and payer-reversed transactions are omitted. Only applies to claims whose financial amounts are shown (see include_unfinalized_claim_financials). Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -22797,6 +23971,93 @@ client.pre_encounter.eligibility_checks.v_1.coordination_of_benefits(
 <dd>
 
 **request:** `CoordinationOfBenefitsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pre_encounter.eligibility_checks.v_1.<a href="src/candid/resources/pre_encounter/resources/eligibility_checks/resources/v_1/client.py">mbi_lookup</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from candid import CandidApiClient
+from candid.resources.pre_encounter.resources.eligibility_checks.resources.v_1 import (
+    MbiLookupProvider,
+    MbiLookupRequest,
+    MbiLookupSubscriber,
+)
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.pre_encounter.eligibility_checks.v_1.mbi_lookup(
+    request=MbiLookupRequest(
+        provider=MbiLookupProvider(
+            npi="npi",
+        ),
+        subscriber=MbiLookupSubscriber(
+            first_name="first_name",
+            last_name="last_name",
+            date_of_birth="date_of_birth",
+        ),
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MbiLookupRequest` 
     
 </dd>
 </dl>

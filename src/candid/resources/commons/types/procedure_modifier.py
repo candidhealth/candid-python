@@ -376,6 +376,16 @@ class ProcedureModifier(enum.StrEnum):
     Item furnished in conjunction with parenteral enteral nutrition (pen) services
     """
 
+    BB = "BB"
+    """
+    Telehealth furnished through a virtual platform where the practitioner contracts with, or has a payment arrangement with, the platform entity
+    """
+
+    BC = "BC"
+    """
+    Telehealth services furnished incident to a physician's or practitioner's professional service
+    """
+
     BG = "BG"
     BL = "BL"
     """
@@ -2149,6 +2159,8 @@ class ProcedureModifier(enum.StrEnum):
         at: typing.Callable[[], T_Result],
         az: typing.Callable[[], T_Result],
         ba: typing.Callable[[], T_Result],
+        bb: typing.Callable[[], T_Result],
+        bc: typing.Callable[[], T_Result],
         bg: typing.Callable[[], T_Result],
         bl: typing.Callable[[], T_Result],
         bo: typing.Callable[[], T_Result],
@@ -2659,6 +2671,10 @@ class ProcedureModifier(enum.StrEnum):
             return az()
         if self is ProcedureModifier.BA:
             return ba()
+        if self is ProcedureModifier.BB:
+            return bb()
+        if self is ProcedureModifier.BC:
+            return bc()
         if self is ProcedureModifier.BG:
             return bg()
         if self is ProcedureModifier.BL:

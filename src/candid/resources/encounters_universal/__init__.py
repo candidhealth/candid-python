@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .types import (
         UniversalEncounterCreate,
         UniversalEncounterCreateBase,
+        UniversalEncounterCreateDeepOptionalBase,
         UniversalEncounterCreateFromPreEncounter,
         UniversalEncounterCreateFromPreEncounterBase,
         UniversalEncounterUpdate,
@@ -17,6 +18,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "UniversalEncounterCreate": ".types",
     "UniversalEncounterCreateBase": ".types",
+    "UniversalEncounterCreateDeepOptionalBase": ".types",
     "UniversalEncounterCreateFromPreEncounter": ".types",
     "UniversalEncounterCreateFromPreEncounterBase": ".types",
     "UniversalEncounterUpdate": ".types",
@@ -48,6 +50,7 @@ def __dir__():
 __all__ = [
     "UniversalEncounterCreate",
     "UniversalEncounterCreateBase",
+    "UniversalEncounterCreateDeepOptionalBase",
     "UniversalEncounterCreateFromPreEncounter",
     "UniversalEncounterCreateFromPreEncounterBase",
     "UniversalEncounterUpdate",
