@@ -52,11 +52,6 @@ class MbiLookupResponse(UniversalBaseModel):
     code and not exclusive to that cause.
     """
 
-    raw_response: typing.Optional[typing.Any] = pydantic.Field(default=None)
-    """
-    Raw passthrough of Stedi's full 271 response.
-    """
-
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

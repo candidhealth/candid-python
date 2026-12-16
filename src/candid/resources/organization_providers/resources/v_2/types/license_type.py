@@ -121,6 +121,8 @@ class LicenseType(enum.StrEnum):
     SWT = "SWT"
     IMFT = "IMFT"
     RT = "RT"
+    BT = "BT"
+    ABAT = "ABAT"
     _UNKNOWN = "__LICENSETYPE_UNKNOWN__"
     """
     This member is used for forward compatibility. If the value is not recognized by the enum, it will be stored here, and the raw value is accessible through `.value`.
@@ -247,6 +249,8 @@ class LicenseType(enum.StrEnum):
         swt: typing.Callable[[], T_Result],
         imft: typing.Callable[[], T_Result],
         rt: typing.Callable[[], T_Result],
+        bt: typing.Callable[[], T_Result],
+        abat: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
         if self is LicenseType.MD:
@@ -475,4 +479,8 @@ class LicenseType(enum.StrEnum):
             return imft()
         if self is LicenseType.RT:
             return rt()
+        if self is LicenseType.BT:
+            return bt()
+        if self is LicenseType.ABAT:
+            return abat()
         return _unknown_member(self._value_)

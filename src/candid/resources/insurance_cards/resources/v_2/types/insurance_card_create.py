@@ -18,7 +18,7 @@ class InsuranceCardCreate(InsuranceCardBase):
     image_url_back: typing.Optional[str] = None
     emr_payer_crosswalk: typing.Optional[EmrPayerCrosswalk] = pydantic.Field(default=None)
     """
-    Set to PAYER_PLAN_GROUP to use Payer Plans for automatic payer resolution. See Payer Information documentation for details.
+    Set to PAYER_PLAN_GROUP to use Payer Plans for automatic payer resolution. When set to PAYER_PLAN_GROUP, payer_id and payer_name are ignored and resolved from payer_plan_group_name, so any value may be passed for them. If payer_plan_group_id is also provided, it must belong to the resolved payer. See Payer Information documentation for details.
     """
 
     payer_plan_group_name: typing.Optional[str] = pydantic.Field(default=None)

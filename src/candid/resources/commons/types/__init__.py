@@ -80,6 +80,7 @@ if typing.TYPE_CHECKING:
     from .service_line_id import ServiceLineId
     from .service_line_units import ServiceLineUnits
     from .snooze_reason import SnoozeReason
+    from .snooze_reason_id import SnoozeReasonId
     from .sort_direction import SortDirection
     from .source_of_payment_code import SourceOfPaymentCode
     from .state import State
@@ -175,6 +176,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ServiceLineId": ".service_line_id",
     "ServiceLineUnits": ".service_line_units",
     "SnoozeReason": ".snooze_reason",
+    "SnoozeReasonId": ".snooze_reason_id",
     "SortDirection": ".sort_direction",
     "SourceOfPaymentCode": ".source_of_payment_code",
     "State": ".state",
@@ -292,6 +294,7 @@ __all__ = [
     "ServiceLineId",
     "ServiceLineUnits",
     "SnoozeReason",
+    "SnoozeReasonId",
     "SortDirection",
     "SourceOfPaymentCode",
     "State",

@@ -76,6 +76,12 @@ class EncounterFilter(UniversalBaseModel):
     external_id: typing.Optional[StringFilter] = None
     claim_id: typing.Optional[UuidSetFilter] = None
     patient_external_id: typing.Optional[StringFilter] = None
+    patient_last_name: typing.Optional[RangeableStringFilter] = pydantic.Field(default=None)
+    """
+    Filter on the patient's last name, case-insensitively. The range modes compare name prefixes, so both bounds
+    are inclusive: min "A" and max "F" match every last name starting with A through F, including "Fox".
+    """
+
     patient_state: typing.Optional[SetFilter] = None
     billable_status: typing.Optional[SetFilter] = None
     responsible_party: typing.Optional[SetFilter] = None

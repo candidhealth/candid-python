@@ -16,6 +16,7 @@ class EncounterSortableFields(enum.StrEnum):
     SECONDARY_PAYER_ID = "secondary_payer_id"
     CLAIM_STATUS = "status"
     PATIENT_NAME = "patient_name"
+    PATIENT_LAST_NAME = "patient_last_name"
     BILLING_PROVIDER_TAX_ID = "billing_provider_tax_id"
     BILLING_PROVIDER_NPI = "billing_provider_npi"
     RENDERING_PROVIDER_NPI = "rendering_provider_npi"
@@ -68,6 +69,7 @@ class EncounterSortableFields(enum.StrEnum):
         secondary_payer_id: typing.Callable[[], T_Result],
         claim_status: typing.Callable[[], T_Result],
         patient_name: typing.Callable[[], T_Result],
+        patient_last_name: typing.Callable[[], T_Result],
         billing_provider_tax_id: typing.Callable[[], T_Result],
         billing_provider_npi: typing.Callable[[], T_Result],
         rendering_provider_npi: typing.Callable[[], T_Result],
@@ -117,6 +119,8 @@ class EncounterSortableFields(enum.StrEnum):
             return claim_status()
         if self is EncounterSortableFields.PATIENT_NAME:
             return patient_name()
+        if self is EncounterSortableFields.PATIENT_LAST_NAME:
+            return patient_last_name()
         if self is EncounterSortableFields.BILLING_PROVIDER_TAX_ID:
             return billing_provider_tax_id()
         if self is EncounterSortableFields.BILLING_PROVIDER_NPI:

@@ -569,6 +569,9 @@ class V3Client:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProviderCredentialingSpan:
         """
+        Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+        **Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+
         Parameters
         ----------
         provider_credentialing_id : ProviderCredentialingSpanId
@@ -580,7 +583,7 @@ class V3Client:
             The payer doing the credentialing.
 
         start_date : typing.Optional[dt.date]
-            Start date of the credentialing span.
+            Start date of the credentialing span. Sending `null` explicitly clears the existing start date; omit this field to leave it unchanged.
 
         end_date : typing.Optional[dt.date]
             End date of the credentialing span.
@@ -1243,6 +1246,9 @@ class AsyncV3Client:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProviderCredentialingSpan:
         """
+        Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+        **Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+
         Parameters
         ----------
         provider_credentialing_id : ProviderCredentialingSpanId
@@ -1254,7 +1260,7 @@ class AsyncV3Client:
             The payer doing the credentialing.
 
         start_date : typing.Optional[dt.date]
-            Start date of the credentialing span.
+            Start date of the credentialing span. Sending `null` explicitly clears the existing start date; omit this field to leave it unchanged.
 
         end_date : typing.Optional[dt.date]
             End date of the credentialing span.

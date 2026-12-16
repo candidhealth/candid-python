@@ -371,6 +371,16 @@ class ProcedureModifier(enum.StrEnum):
     Physician providing a service in a dental health professional shortage area for the purpose of an EHR incentive payment
     """
 
+    B_1 = "B1"
+    """
+    Visit complexity inherent to new or established office/outpatient or home or residence evaluation and management service, associated with medical care services that serve as the continuing focal point for all needed health care services and/or with medical care services that are part of ongoing care related to a patient's single, serious condition or a complex condition
+    """
+
+    B_2 = "B2"
+    """
+    Visit complexity inherent to new or established office/outpatient or home or residence evaluation and management service, associated with medical care services furnished by a participant or practitioner participating in a Medicare accountable care organization. Services must serve as the continuing focal point for all needed health care services and/or be part of ongoing care related to a patient's single, serious condition or complex condition
+    """
+
     BA = "BA"
     """
     Item furnished in conjunction with parenteral enteral nutrition (pen) services
@@ -2158,6 +2168,8 @@ class ProcedureModifier(enum.StrEnum):
         as_: typing.Callable[[], T_Result],
         at: typing.Callable[[], T_Result],
         az: typing.Callable[[], T_Result],
+        b_1: typing.Callable[[], T_Result],
+        b_2: typing.Callable[[], T_Result],
         ba: typing.Callable[[], T_Result],
         bb: typing.Callable[[], T_Result],
         bc: typing.Callable[[], T_Result],
@@ -2669,6 +2681,10 @@ class ProcedureModifier(enum.StrEnum):
             return at()
         if self is ProcedureModifier.AZ:
             return az()
+        if self is ProcedureModifier.B_1:
+            return b_1()
+        if self is ProcedureModifier.B_2:
+            return b_2()
         if self is ProcedureModifier.BA:
             return ba()
         if self is ProcedureModifier.BB:

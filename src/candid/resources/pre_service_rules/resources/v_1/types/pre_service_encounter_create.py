@@ -297,6 +297,14 @@ class PreServiceEncounterCreate(UniversalBaseModel):
     Patient identifier for Property and Casualty claims. 837p Loop 2010CA.
     """
 
+    admission_date: typing.Optional[dt.date] = pydantic.Field(default=None)
+    """
+    837p Loop2300 DTP*435, CMS-1500 Box 18 or UB-04 Form Locator 12.
+    Required on all ambulance claims when the patient was known to be admitted to the hospital.
+    OR
+    Required on all claims involving inpatient medical visits.
+    """
+
     admission_hour: typing.Optional[int] = pydantic.Field(default=None)
     """
     837i Loop 2300 DTP-03

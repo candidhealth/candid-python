@@ -230,6 +230,7 @@ class RawV1Client:
         refund_note: typing.Optional[str] = OMIT,
         invoice: typing.Optional[InvoiceId] = OMIT,
         refund_reason: typing.Optional[RefundReason] = OMIT,
+        source_internal_id: typing.Optional[str] = OMIT,
         allocation_restrictions: typing.Optional[typing.Sequence[AllocationRestrictionCreate]] = OMIT,
         raise_on_overdraft: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -254,6 +255,12 @@ class RawV1Client:
         invoice : typing.Optional[InvoiceId]
 
         refund_reason : typing.Optional[RefundReason]
+
+        source_internal_id : typing.Optional[str]
+            The client's own identifier for this refund. When provided by an API client, a retry with the
+            same source_internal_id returns the original refund instead of creating a duplicate; a retry
+            with a different amount or patient is rejected with a 409. Voiding a refund frees its
+            source_internal_id for reuse.
 
         allocation_restrictions : typing.Optional[typing.Sequence[AllocationRestrictionCreate]]
             Optional restrictions constraining which claims this refund's credit can be
@@ -283,6 +290,7 @@ class RawV1Client:
                 "allocations": allocations,
                 "invoice": invoice,
                 "refund_reason": refund_reason,
+                "source_internal_id": source_internal_id,
                 "allocation_restrictions": allocation_restrictions,
                 "raise_on_overdraft": raise_on_overdraft,
             },
@@ -698,6 +706,7 @@ class AsyncRawV1Client:
         refund_note: typing.Optional[str] = OMIT,
         invoice: typing.Optional[InvoiceId] = OMIT,
         refund_reason: typing.Optional[RefundReason] = OMIT,
+        source_internal_id: typing.Optional[str] = OMIT,
         allocation_restrictions: typing.Optional[typing.Sequence[AllocationRestrictionCreate]] = OMIT,
         raise_on_overdraft: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -722,6 +731,12 @@ class AsyncRawV1Client:
         invoice : typing.Optional[InvoiceId]
 
         refund_reason : typing.Optional[RefundReason]
+
+        source_internal_id : typing.Optional[str]
+            The client's own identifier for this refund. When provided by an API client, a retry with the
+            same source_internal_id returns the original refund instead of creating a duplicate; a retry
+            with a different amount or patient is rejected with a 409. Voiding a refund frees its
+            source_internal_id for reuse.
 
         allocation_restrictions : typing.Optional[typing.Sequence[AllocationRestrictionCreate]]
             Optional restrictions constraining which claims this refund's credit can be
@@ -751,6 +766,7 @@ class AsyncRawV1Client:
                 "allocations": allocations,
                 "invoice": invoice,
                 "refund_reason": refund_reason,
+                "source_internal_id": source_internal_id,
                 "allocation_restrictions": allocation_restrictions,
                 "raise_on_overdraft": raise_on_overdraft,
             },

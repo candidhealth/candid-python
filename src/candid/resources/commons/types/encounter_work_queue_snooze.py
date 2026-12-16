@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .snooze_reason import SnoozeReason
+from .snooze_reason_id import SnoozeReasonId
 from .work_queue_snooze_id import WorkQueueSnoozeId
 
 
@@ -14,6 +15,12 @@ class EncounterWorkQueueSnooze(UniversalBaseModel):
     created_by: str
     updated_by: typing.Optional[str] = None
     snooze_reason: SnoozeReason
+    snooze_reason_id: SnoozeReasonId = pydantic.Field()
+    """
+    The built-in or custom snooze reason. `snooze_reason` is `Other` for custom reasons.
+    """
+
+    snooze_reason_label: str
     comments: typing.Optional[str] = None
     start_date: dt.date
     end_date: dt.date
