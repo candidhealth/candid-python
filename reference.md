@@ -18528,6 +18528,101 @@ client.payer_groups.v_1.update(
 </dl>
 </details>
 
+<details><summary><code>client.payer_groups.v_1.<a href="src/candid/resources/payer_groups/resources/v_1/client.py">create_payer_plan</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+contracts, credentialing, and fee schedules attached to the payer group.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+from candid.resources.commons import SourceOfPaymentCode
+from candid.resources.payer_plan_groups.resources.v_1 import (
+    MutablePayerPlanGroup,
+)
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.payer_groups.v_1.create_payer_plan(
+    payer_group_id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+    request=MutablePayerPlanGroup(
+        plan_group_name="plan_group_name",
+        payer_uuid=uuid.UUID(
+            "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+        ),
+        plan_type=SourceOfPaymentCode.SELF_PAY,
+    ),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**payer_group_id:** `PayerGroupId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MutablePayerPlanGroup` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PayerPlanGroups V1
 <details><summary><code>client.payer_plan_groups.v_1.<a href="src/candid/resources/payer_plan_groups/resources/v_1/client.py">get_multi</a>(...)</code></summary>
 <dl>
@@ -26082,6 +26177,90 @@ client = CandidApiClient(
     client_secret="YOUR_CLIENT_SECRET",
 )
 client.pre_encounter.organization_external_providers.v_1.deactivate(
+    id=uuid.UUID(
+        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+    ),
+    version="version",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `OrganizationExternalProviderId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pre_encounter.organization_external_providers.v_1.<a href="src/candid/resources/pre_encounter/resources/organization_external_providers/resources/v_1/client.py">reactivate</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+import uuid
+
+from candid import CandidApiClient
+
+client = CandidApiClient(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET",
+)
+client.pre_encounter.organization_external_providers.v_1.reactivate(
     id=uuid.UUID(
         "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
     ),

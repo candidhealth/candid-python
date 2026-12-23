@@ -45,6 +45,7 @@ if typing.TYPE_CHECKING:
     from .referral_type import ReferralType
     from .referral_unit import ReferralUnit
     from .specialization_category import SpecializationCategory
+    from .utilization_group_id import UtilizationGroupId
 _dynamic_imports: typing.Dict[str, str] = {
     "AdvancedDirective": ".advanced_directive",
     "AuditAppointmentCopayUpdated": ".audit_appointment_copay_updated",
@@ -85,6 +86,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReferralType": ".referral_type",
     "ReferralUnit": ".referral_unit",
     "SpecializationCategory": ".specialization_category",
+    "UtilizationGroupId": ".utilization_group_id",
 }
 
 
@@ -149,4 +151,5 @@ __all__ = [
     "ReferralType",
     "ReferralUnit",
     "SpecializationCategory",
+    "UtilizationGroupId",
 ]

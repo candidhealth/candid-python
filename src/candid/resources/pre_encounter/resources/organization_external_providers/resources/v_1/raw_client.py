@@ -352,6 +352,77 @@ class RawV1Client:
                 )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def reactivate(
+        self,
+        id: OrganizationExternalProviderId,
+        version: str,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+
+        Parameters
+        ----------
+        id : OrganizationExternalProviderId
+
+        version : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"organization-external-providers/v1/{jsonable_encoder(id)}/{jsonable_encoder(version)}",
+            base_url=self._client_wrapper.get_environment().pre_encounter,
+            method="PATCH",
+            request_options=request_options,
+        )
+        if 200 <= _response.status_code < 300:
+            return HttpResponse(response=_response, data=None)
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if "errorName" in _response_json:
+            if _response_json["errorName"] == "BadRequestError":
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBase4Xx,
+                        parse_obj_as(
+                            type_=ErrorBase4Xx,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "NotFoundError":
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBase4Xx,
+                        parse_obj_as(
+                            type_=ErrorBase4Xx,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "VersionConflictError":
+                raise VersionConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        VersionConflictErrorBody,
+                        parse_obj_as(
+                            type_=VersionConflictErrorBody,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def scan(
         self,
         *,
@@ -713,6 +784,77 @@ class AsyncRawV1Client:
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
         if "errorName" in _response_json:
+            if _response_json["errorName"] == "NotFoundError":
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBase4Xx,
+                        parse_obj_as(
+                            type_=ErrorBase4Xx,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "VersionConflictError":
+                raise VersionConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        VersionConflictErrorBody,
+                        parse_obj_as(
+                            type_=VersionConflictErrorBody,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def reactivate(
+        self,
+        id: OrganizationExternalProviderId,
+        version: str,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+
+        Parameters
+        ----------
+        id : OrganizationExternalProviderId
+
+        version : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"organization-external-providers/v1/{jsonable_encoder(id)}/{jsonable_encoder(version)}",
+            base_url=self._client_wrapper.get_environment().pre_encounter,
+            method="PATCH",
+            request_options=request_options,
+        )
+        if 200 <= _response.status_code < 300:
+            return AsyncHttpResponse(response=_response, data=None)
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if "errorName" in _response_json:
+            if _response_json["errorName"] == "BadRequestError":
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBase4Xx,
+                        parse_obj_as(
+                            type_=ErrorBase4Xx,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
             if _response_json["errorName"] == "NotFoundError":
                 raise NotFoundError(
                     headers=dict(_response.headers),

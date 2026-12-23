@@ -9,6 +9,7 @@ from .....common.types.patient_service_facility import PatientServiceFacility
 from .....common.types.payer_id import PayerId
 from .....common.types.period import Period
 from .referral_unit import ReferralUnit
+from .utilization_group_id import UtilizationGroupId
 
 
 class Referral(UniversalBaseModel):
@@ -27,6 +28,10 @@ class Referral(UniversalBaseModel):
     """
 
     payer_name: typing.Optional[str] = None
+    utilization_group_id: typing.Optional[UtilizationGroupId] = pydantic.Field(default=None)
+    """
+    When set, referrals with the same `utilization_group_id` are grouped. Grouped referrals must have the same referral number, provider, payer, units, quantity, period, service facility, and `apply_for_all_cpt_codes`. Send this field back on updates to keep a referral in its group, or send `null` to remove it.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -9,6 +9,7 @@ from .....common.types.patient_service_facility import PatientServiceFacility
 from .....common.types.payer_id import PayerId
 from .....common.types.period import Period
 from .authorization_unit import AuthorizationUnit
+from .utilization_group_id import UtilizationGroupId
 
 
 class Authorization(UniversalBaseModel):
@@ -44,6 +45,11 @@ class Authorization(UniversalBaseModel):
     dx_codes: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     When set, the authorization will only apply when at least one of these diagnosis codes is found on the claim/service lines (in addition to other criteria).
+    """
+
+    utilization_group_id: typing.Optional[UtilizationGroupId] = pydantic.Field(default=None)
+    """
+    When set, authorizations with the same `utilization_group_id` share one utilization limit across their CPT codes. Grouped authorizations must have the same authorization number, payer, units, quantity, period, billing provider NPI, service facility, and dx codes. Send this field back on updates to keep an authorization in its group, or send `null` to remove it.
     """
 
     if IS_PYDANTIC_V2:

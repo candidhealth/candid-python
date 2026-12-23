@@ -11,16 +11,26 @@ from .....core.pydantic_utilities import parse_obj_as
 from .....core.request_options import RequestOptions
 from ....commons.errors.entity_conflict_error import EntityConflictError
 from ....commons.errors.entity_not_found_error import EntityNotFoundError
+from ....commons.errors.organization_not_authorized_error import OrganizationNotAuthorizedError
 from ....commons.errors.unauthorized_error import UnauthorizedError
 from ....commons.errors.unprocessable_entity_error import UnprocessableEntityError
 from ....commons.types.entity_conflict_error_message import EntityConflictErrorMessage
 from ....commons.types.entity_not_found_error_message import EntityNotFoundErrorMessage
+from ....commons.types.organization_not_authorized_error_message import OrganizationNotAuthorizedErrorMessage
 from ....commons.types.page_token import PageToken
 from ....commons.types.payer_group_id import PayerGroupId
 from ....commons.types.payer_plan_group_id import PayerPlanGroupId
 from ....commons.types.sort_direction import SortDirection
 from ....commons.types.unauthorized_error_message import UnauthorizedErrorMessage
 from ....commons.types.unprocessable_entity_error_message import UnprocessableEntityErrorMessage
+from ....payer_plan_groups.resources.v_1.errors.payer_plan_group_already_exists_http_error import (
+    PayerPlanGroupAlreadyExistsHttpError,
+)
+from ....payer_plan_groups.resources.v_1.types.mutable_payer_plan_group import MutablePayerPlanGroup
+from ....payer_plan_groups.resources.v_1.types.payer_plan_group import PayerPlanGroup
+from ....payer_plan_groups.resources.v_1.types.payer_plan_group_already_exists_error import (
+    PayerPlanGroupAlreadyExistsError,
+)
 from .types.create_payer_group_request import CreatePayerGroupRequest
 from .types.mutable_payer_group import MutablePayerGroup
 from .types.payer_group import PayerGroup
@@ -339,6 +349,87 @@ class RawV1Client:
                 )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def create_payer_plan(
+        self,
+        payer_group_id: PayerGroupId,
+        *,
+        request: MutablePayerPlanGroup,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[PayerPlanGroup]:
+        """
+        Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+        contracts, credentialing, and fee schedules attached to the payer group.
+
+        Parameters
+        ----------
+        payer_group_id : PayerGroupId
+
+        request : MutablePayerPlanGroup
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PayerPlanGroup]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/payer-groups/v1/{jsonable_encoder(payer_group_id)}/payer-plans",
+            base_url=self._client_wrapper.get_environment().candid_api,
+            method="POST",
+            json=request,
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if 200 <= _response.status_code < 300:
+            _data = typing.cast(
+                PayerPlanGroup,
+                parse_obj_as(
+                    type_=PayerPlanGroup,  # type: ignore
+                    object_=_response_json,
+                ),
+            )
+            return HttpResponse(response=_response, data=_data)
+        if "errorName" in _response_json:
+            if _response_json["errorName"] == "EntityNotFoundError":
+                raise EntityNotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        EntityNotFoundErrorMessage,
+                        parse_obj_as(
+                            type_=EntityNotFoundErrorMessage,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "PayerPlanGroupAlreadyExistsHttpError":
+                raise PayerPlanGroupAlreadyExistsHttpError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PayerPlanGroupAlreadyExistsError,
+                        parse_obj_as(
+                            type_=PayerPlanGroupAlreadyExistsError,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "OrganizationNotAuthorizedError":
+                raise OrganizationNotAuthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        OrganizationNotAuthorizedErrorMessage,
+                        parse_obj_as(
+                            type_=OrganizationNotAuthorizedErrorMessage,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawV1Client:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -643,6 +734,87 @@ class AsyncRawV1Client:
                         UnauthorizedErrorMessage,
                         parse_obj_as(
                             type_=UnauthorizedErrorMessage,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_payer_plan(
+        self,
+        payer_group_id: PayerGroupId,
+        *,
+        request: MutablePayerPlanGroup,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[PayerPlanGroup]:
+        """
+        Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+        contracts, credentialing, and fee schedules attached to the payer group.
+
+        Parameters
+        ----------
+        payer_group_id : PayerGroupId
+
+        request : MutablePayerPlanGroup
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PayerPlanGroup]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/payer-groups/v1/{jsonable_encoder(payer_group_id)}/payer-plans",
+            base_url=self._client_wrapper.get_environment().candid_api,
+            method="POST",
+            json=request,
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        if 200 <= _response.status_code < 300:
+            _data = typing.cast(
+                PayerPlanGroup,
+                parse_obj_as(
+                    type_=PayerPlanGroup,  # type: ignore
+                    object_=_response_json,
+                ),
+            )
+            return AsyncHttpResponse(response=_response, data=_data)
+        if "errorName" in _response_json:
+            if _response_json["errorName"] == "EntityNotFoundError":
+                raise EntityNotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        EntityNotFoundErrorMessage,
+                        parse_obj_as(
+                            type_=EntityNotFoundErrorMessage,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "PayerPlanGroupAlreadyExistsHttpError":
+                raise PayerPlanGroupAlreadyExistsHttpError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PayerPlanGroupAlreadyExistsError,
+                        parse_obj_as(
+                            type_=PayerPlanGroupAlreadyExistsError,  # type: ignore
+                            object_=_response_json["content"],
+                        ),
+                    ),
+                )
+            if _response_json["errorName"] == "OrganizationNotAuthorizedError":
+                raise OrganizationNotAuthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        OrganizationNotAuthorizedErrorMessage,
+                        parse_obj_as(
+                            type_=OrganizationNotAuthorizedErrorMessage,  # type: ignore
                             object_=_response_json["content"],
                         ),
                     ),

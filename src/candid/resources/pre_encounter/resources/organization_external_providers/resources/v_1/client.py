@@ -288,6 +288,49 @@ class V1Client:
         _response = self._raw_client.deactivate(id, version, request_options=request_options)
         return _response.data
 
+    def reactivate(
+        self,
+        id: OrganizationExternalProviderId,
+        version: str,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+
+        Parameters
+        ----------
+        id : OrganizationExternalProviderId
+
+        version : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import uuid
+
+        from candid import CandidApiClient
+
+        client = CandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.pre_encounter.organization_external_providers.v_1.reactivate(
+            id=uuid.UUID(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+            version="version",
+        )
+        """
+        _response = self._raw_client.reactivate(id, version, request_options=request_options)
+        return _response.data
+
     def scan(
         self,
         *,
@@ -648,6 +691,56 @@ class AsyncV1Client:
         asyncio.run(main())
         """
         _response = await self._raw_client.deactivate(id, version, request_options=request_options)
+        return _response.data
+
+    async def reactivate(
+        self,
+        id: OrganizationExternalProviderId,
+        version: str,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+
+        Parameters
+        ----------
+        id : OrganizationExternalProviderId
+
+        version : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+        import uuid
+
+        from candid import AsyncCandidApiClient
+
+        client = AsyncCandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.pre_encounter.organization_external_providers.v_1.reactivate(
+                id=uuid.UUID(
+                    "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                ),
+                version="version",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.reactivate(id, version, request_options=request_options)
         return _response.data
 
     async def scan(

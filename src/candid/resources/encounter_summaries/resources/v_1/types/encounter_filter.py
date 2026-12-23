@@ -91,6 +91,7 @@ class EncounterFilter(UniversalBaseModel):
     work_queue_id: typing.Optional[SetFilter] = None
     work_queue_category: typing.Optional[WorkQueueCategorySetFilter] = None
     days_in_queue: typing.Optional[IntRangeFilter] = None
+    days_since_unsnoozed: typing.Optional[IntRangeFilter] = None
     tag_ids: typing.Optional[SetFilter] = None
     static_view_id: typing.Optional[uuid.UUID] = None
     task_type: typing.Optional[SetFilter] = None

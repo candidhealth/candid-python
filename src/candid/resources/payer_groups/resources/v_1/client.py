@@ -8,6 +8,8 @@ from ....commons.types.page_token import PageToken
 from ....commons.types.payer_group_id import PayerGroupId
 from ....commons.types.payer_plan_group_id import PayerPlanGroupId
 from ....commons.types.sort_direction import SortDirection
+from ....payer_plan_groups.resources.v_1.types.mutable_payer_plan_group import MutablePayerPlanGroup
+from ....payer_plan_groups.resources.v_1.types.payer_plan_group import PayerPlanGroup
 from .raw_client import AsyncRawV1Client, RawV1Client
 from .types.create_payer_group_request import CreatePayerGroupRequest
 from .types.mutable_payer_group import MutablePayerGroup
@@ -218,6 +220,60 @@ class V1Client:
         )
         """
         _response = self._raw_client.update(payer_group_id, request=request, request_options=request_options)
+        return _response.data
+
+    def create_payer_plan(
+        self,
+        payer_group_id: PayerGroupId,
+        *,
+        request: MutablePayerPlanGroup,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PayerPlanGroup:
+        """
+        Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+        contracts, credentialing, and fee schedules attached to the payer group.
+
+        Parameters
+        ----------
+        payer_group_id : PayerGroupId
+
+        request : MutablePayerPlanGroup
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PayerPlanGroup
+
+        Examples
+        --------
+        import uuid
+
+        from candid import CandidApiClient
+        from candid.resources.commons import SourceOfPaymentCode
+        from candid.resources.payer_plan_groups.resources.v_1 import (
+            MutablePayerPlanGroup,
+        )
+
+        client = CandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.payer_groups.v_1.create_payer_plan(
+            payer_group_id=uuid.UUID(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+            request=MutablePayerPlanGroup(
+                plan_group_name="plan_group_name",
+                payer_uuid=uuid.UUID(
+                    "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                ),
+                plan_type=SourceOfPaymentCode.SELF_PAY,
+            ),
+        )
+        """
+        _response = self._raw_client.create_payer_plan(payer_group_id, request=request, request_options=request_options)
         return _response.data
 
 
@@ -451,4 +507,67 @@ class AsyncV1Client:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(payer_group_id, request=request, request_options=request_options)
+        return _response.data
+
+    async def create_payer_plan(
+        self,
+        payer_group_id: PayerGroupId,
+        *,
+        request: MutablePayerPlanGroup,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PayerPlanGroup:
+        """
+        Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+        contracts, credentialing, and fee schedules attached to the payer group.
+
+        Parameters
+        ----------
+        payer_group_id : PayerGroupId
+
+        request : MutablePayerPlanGroup
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PayerPlanGroup
+
+        Examples
+        --------
+        import asyncio
+        import uuid
+
+        from candid import AsyncCandidApiClient
+        from candid.resources.commons import SourceOfPaymentCode
+        from candid.resources.payer_plan_groups.resources.v_1 import (
+            MutablePayerPlanGroup,
+        )
+
+        client = AsyncCandidApiClient(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.payer_groups.v_1.create_payer_plan(
+                payer_group_id=uuid.UUID(
+                    "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                ),
+                request=MutablePayerPlanGroup(
+                    plan_group_name="plan_group_name",
+                    payer_uuid=uuid.UUID(
+                        "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                    ),
+                    plan_type=SourceOfPaymentCode.SELF_PAY,
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_payer_plan(
+            payer_group_id, request=request, request_options=request_options
+        )
         return _response.data

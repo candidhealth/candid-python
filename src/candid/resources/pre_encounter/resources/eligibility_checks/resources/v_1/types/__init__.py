@@ -63,12 +63,23 @@ if typing.TYPE_CHECKING:
     from .mbi_lookup_request import MbiLookupRequest
     from .mbi_lookup_response import MbiLookupResponse
     from .mbi_lookup_subscriber import MbiLookupSubscriber
+    from .medicaid_eligibility_category import MedicaidEligibilityCategory
+    from .medicaid_eligibility_category_details import MedicaidEligibilityCategoryDetails
+    from .medicaid_eligibility_category_source import MedicaidEligibilityCategorySource
+    from .medicaid_fields import MedicaidFields
+    from .medicaid_renewal_date_source import MedicaidRenewalDateSource
     from .medicare_advantage_recommendation import MedicareAdvantageRecommendation
     from .medicare_advantage_recommendation_payload import MedicareAdvantageRecommendationPayload
+    from .medicare_id import MedicareId
+    from .medicare_id_source import MedicareIdSource
     from .organization_provider import OrganizationProvider
+    from .other_coverage import OtherCoverage
+    from .other_coverage_kind import OtherCoverageKind
+    from .other_coverage_payer_order import OtherCoveragePayerOrder
     from .parsed_discovery_item import ParsedDiscoveryItem
     from .parsed_response import ParsedResponse
     from .payer_search_response import PayerSearchResponse
+    from .plan_type import PlanType
     from .provider import Provider
     from .request_correction import RequestCorrection
     from .stedi_payer import StediPayer
@@ -134,12 +145,23 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MbiLookupRequest": ".mbi_lookup_request",
     "MbiLookupResponse": ".mbi_lookup_response",
     "MbiLookupSubscriber": ".mbi_lookup_subscriber",
+    "MedicaidEligibilityCategory": ".medicaid_eligibility_category",
+    "MedicaidEligibilityCategoryDetails": ".medicaid_eligibility_category_details",
+    "MedicaidEligibilityCategorySource": ".medicaid_eligibility_category_source",
+    "MedicaidFields": ".medicaid_fields",
+    "MedicaidRenewalDateSource": ".medicaid_renewal_date_source",
     "MedicareAdvantageRecommendation": ".medicare_advantage_recommendation",
     "MedicareAdvantageRecommendationPayload": ".medicare_advantage_recommendation_payload",
+    "MedicareId": ".medicare_id",
+    "MedicareIdSource": ".medicare_id_source",
     "OrganizationProvider": ".organization_provider",
+    "OtherCoverage": ".other_coverage",
+    "OtherCoverageKind": ".other_coverage_kind",
+    "OtherCoveragePayerOrder": ".other_coverage_payer_order",
     "ParsedDiscoveryItem": ".parsed_discovery_item",
     "ParsedResponse": ".parsed_response",
     "PayerSearchResponse": ".payer_search_response",
+    "PlanType": ".plan_type",
     "Provider": ".provider",
     "RequestCorrection": ".request_correction",
     "StediPayer": ".stedi_payer",
@@ -229,12 +251,23 @@ __all__ = [
     "MbiLookupRequest",
     "MbiLookupResponse",
     "MbiLookupSubscriber",
+    "MedicaidEligibilityCategory",
+    "MedicaidEligibilityCategoryDetails",
+    "MedicaidEligibilityCategorySource",
+    "MedicaidFields",
+    "MedicaidRenewalDateSource",
     "MedicareAdvantageRecommendation",
     "MedicareAdvantageRecommendationPayload",
+    "MedicareId",
+    "MedicareIdSource",
     "OrganizationProvider",
+    "OtherCoverage",
+    "OtherCoverageKind",
+    "OtherCoveragePayerOrder",
     "ParsedDiscoveryItem",
     "ParsedResponse",
     "PayerSearchResponse",
+    "PlanType",
     "Provider",
     "RequestCorrection",
     "StediPayer",
